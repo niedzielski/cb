@@ -85,8 +85,7 @@ All of these examples appear trivial because copy-and-paste is ubiquitous. The
 intent is to demonstrate the understated usefulness of the system clipboard for
 CLI-GUI integration. You can work seamlessly across GUIs and CLIs with it.
 
-- Sort clipboard lines: `cb|sort|cb`. <details markdown><summary>Expand for
-  detail…</summary>
+- Sort clipboard lines: `cb|sort|cb`. <details>
 
   ```console
   $ # Simulate copying some lines of text from another program with control or command-C.
@@ -113,8 +112,7 @@ CLI-GUI integration. You can work seamlessly across GUIs and CLIs with it.
   </details>
 
 - Count the number of bytes, characters, and lines on the clipboard:
-  `cb|wc --bytes --chars --lines`. <details markdown><summary>Expand for
-  detail…</summary>
+  `cb|wc --bytes --chars --lines`. <details>
 
   ```console
   $ # Simulate copying text from another program with control or command-C.
@@ -128,7 +126,7 @@ CLI-GUI integration. You can work seamlessly across GUIs and CLIs with it.
   </details>
 
 - Replace single quotes with double quotes on the clipboard:
-  `cb|sed s%\'%\"%g|cb`. <details markdown><summary>Expand for detail…</summary>
+  `cb|sed s%\'%\"%g|cb`. <details>
 
   ```console
   $ # Simulate copying text from another program with control or command-C.
@@ -147,7 +145,7 @@ CLI-GUI integration. You can work seamlessly across GUIs and CLIs with it.
 
 - Diff the clipboard with a file: `diff <(cb) right-hand-side.text`. Works with
   diff GUIs too: `meld <(cb) right-hand-side.text`.
-  <details markdown><summary>Expand for detail…</summary>
+  <details>
 
   ```console
   $ # Simulate copying some lines of text from another program with control or command-C.
@@ -182,7 +180,7 @@ CLI-GUI integration. You can work seamlessly across GUIs and CLIs with it.
 - Download a file from the URL on the clipboard: `wget "$(cb)"`.
 
 - Download a video from the YouTube URL on the clipboard: `youtube-dl "$(cb)"`.
-  <details markdown><summary>Expand for detail…</summary>
+  <details>
 
   ```console
   $ # Simulate copying a URL from a browser address bar with control or command-C.
@@ -211,7 +209,7 @@ CLI-GUI integration. You can work seamlessly across GUIs and CLIs with it.
 - Copy from Chromium DevTools `copy($('table:has(> caption)'))` and `cb|html2text`.
 
 - Copy the version of Chromium to the clipboard: `chromium --version|cb`.
-  <details markdown><summary>Expand for detail…</summary>
+  <details>
 
   ```console
   $ # Copy the version of Chromium installed into the clipboard.
@@ -228,7 +226,7 @@ CLI-GUI integration. You can work seamlessly across GUIs and CLIs with it.
 
 - Copy 10k numbered lines to the clipboard:
   `for ((i=0; i < 10000; i++)); do echo $i; done|cb`.
-  <details markdown><summary>Expand for detail…</summary>
+  <details>
 
   ```console
   $ # Copy numbered lines from 0 to 10000 to the clipboard.
@@ -254,7 +252,7 @@ CLI-GUI integration. You can work seamlessly across GUIs and CLIs with it.
 
 - Replace newlines on the clipboard with commas:
   `cb|node --input-type=module --eval 'import fs from "fs/promises"; const text = await fs.readFile("/dev/stdin", "utf-8"); console.log(text.split("\n").join())'|cb`.
-  <details markdown><summary>Expand for detail…</summary>
+  <details>
 
   ```console
   $ # Simulate copying text delimited by newlines from another program with control or command-C.
@@ -273,7 +271,7 @@ CLI-GUI integration. You can work seamlessly across GUIs and CLIs with it.
 
 - Pretty print JSON:
   `cb|node -pe 'JSON.stringify(JSON.parse(require("fs").readFileSync(0, "utf-8")), null, 2)'|cb`.
-  <details markdown><summary>Expand for detail…</summary>
+  <details>
 
   ```console
   $ # Simulate copying a blob of JSON from another program with control or command-C.
@@ -294,8 +292,8 @@ CLI-GUI integration. You can work seamlessly across GUIs and CLIs with it.
 
   </details>
 
-- Copy Git patch from one repo to another.
-  <details markdown><summary>Expand for detail…</summary>
+- Copy Git patch from one repo to another. This really beats the alternative of having to fetch a remote just to copy a patch between repos.
+  <details>
 
   ```console
   $ cd clone-a # Enter the repo directory.
