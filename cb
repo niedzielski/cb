@@ -24,7 +24,7 @@ elif is_win; then
 else
   if is_wayland; then
     alias cbcopy=wl-copy
-    alias cbpaste=wl-paste
+    alias cbpaste='wl-paste --no-newline'
   else
     alias cbcopy='xclip -selection clipboard'
     alias cbpaste='xclip -selection clipboard -out'
