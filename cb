@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-is_exec() { case "$0" in */cb) : ;; esac; }
+is_exec() { case "$0" in cb | */cb) ;; *) false ;; esac; }
 
 if is_exec; then set -eu; fi
 
@@ -16,18 +16,18 @@ is_mac() { [ ${mac_os-0} -ne 0 ]; }
 is_win() { [ ${win_os-0} -ne 0 ]; }
 
 if is_mac; then
-  alias cbcopy=pbcopy
-  alias cbpaste=pbpaste
+  cbcopy() { pbcopy "$@"; }
+  cbpaste() { pbpaste "$@"; }
 elif is_win; then
-  alias cbcopy=putclip
-  alias cbpaste=getclip
+  cbcopy() { putclip "$@"; }
+  cbpaste() { getclip "$@"; }
 else
   if is_wayland; then
-    alias cbcopy=wl-copy
-    alias cbpaste='wl-paste --no-newline'
+    cbcopy() { wl-copy "$@"; }
+    cbpaste() { wl-paste --no-newline "$@"; }
   else
-    alias cbcopy='xclip -selection clipboard'
-    alias cbpaste='xclip -selection clipboard -out'
+    cbcopy() { xclip -selection clipboard "$@"; }
+    cbpaste() { xclip -selection clipboard -out "$@"; }
   fi
 fi
 
