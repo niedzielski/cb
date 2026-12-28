@@ -44,6 +44,14 @@ Both copy and paste can appear in the same command:
 $ curl "$(cb)"|cb
 ```
 
+Use `--paste` to paste where standard input isn't a terminal, such as in a loop,
+script, or keyboard shortcut. Otherwise, cb copies that input. Eg, apply the
+patch on the clipboard to every repo listed in a file:
+
+```console
+$ while read -r dir; do cb --paste|git -C "$dir" apply; done < repos.text
+```
+
 Contents on the clipboard can be used bidirectionally with other GUIs like
 graphical text editors or web browsers using the usual shortcut (control-c/v or
 command-c/v).

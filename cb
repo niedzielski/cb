@@ -32,7 +32,10 @@ else
 fi
 
 cb() {
-  if [ -t 0 ]; then
+  if [ "${1:-}" = --paste ]; then
+    shift
+    cbpaste "$@"
+  elif [ -t 0 ]; then
     # stdin is connected to a terminal.
     cbpaste "$@"
   else
